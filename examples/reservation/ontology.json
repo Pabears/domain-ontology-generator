@@ -1,0 +1,9 @@
+{
+  "context": "订票",
+  "aggregate": { "id": "reservation", "term": "预订" },
+  "command": { "id": "reserve", "term": "订座" },
+  "fields": [
+    { "id": "seat_id", "term": "座位编号" },
+    { "id": "request_id", "term": "请求编号" }
+  ]
+}

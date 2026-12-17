@@ -1,0 +1,26 @@
+{
+  "name": "domain-ontology-generator",
+  "license": "MIT",
+  "repository": "https://github.com/Pabears/domain-ontology-generator",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.3.14",
+  "scripts": {
+    "build": "bun scripts/build-plugin.ts all",
+    "build:codex": "bun scripts/build-plugin.ts codex",
+    "build:dsh": "bun scripts/build-plugin.ts dsh",
+    "build:plugin": "bun scripts/build-plugin.ts codex",
+    "verify:dsh": "node scripts/verify-dsh.mjs",
+    "typecheck": "bun --bun tsc --noEmit",
+    "test": "bun test",
+    "verify:dsh:chain": "node scripts/verify-dsh-chain.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "3.25.76"
+  },
+  "devDependencies": {
+    "@types/bun": "1.3.14",
+    "typescript": "5.9.3"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DOG 领域本体生成器",
+    "description": "在 DSH 中直接调用 DOG 的 26 个 dog_* 工具，维护领域本体、质量检查、独立审查与架构快照，并随包提供 dog Skill。配置 projectRoot 或 DDD_ORDER_DB、DOG_MCP_DB 指向项目账本；每个 profile 使用一个 DOG 实例。"
+  }
+}

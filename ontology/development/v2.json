@@ -1,0 +1,117 @@
+{
+  "version": "2",
+  "roles": {
+    "coordinator": "确认目标、范围、风险、验收与既有授权",
+    "surveyor": "按来源调查约束和可证伪的前提",
+    "contract-writer": "冻结公开契约、反例与预期行为",
+    "human": "确认具体工作范围与交付目的地",
+    "host": "按依赖与授权派工、集成并验证目标环境",
+    "fixer": "在授权写集内提出候选补丁",
+    "blackbox-tester": "根据公开契约从独立进程验证候选",
+    "lens-reviewer": "从不同风险视角审查固定候选",
+    "harness-builder": "诊断门禁并执行可复现的构建与回归",
+    "s0-splitter": "在行为保持的约束下进行机械拆分",
+    "device-diagnostician": "在实际目标设备执行诊断与取证",
+    "release-executor": "核对交付目的地与候选摘要后签收",
+    "migration-verifier": "验证真实历史数据库迁移、重放历史请求及恢复/回滚"
+  },
+  "stages": [
+    {
+      "id": "S0",
+      "nodes": [
+        "coordinator"
+      ]
+    },
+    {
+      "id": "S1",
+      "nodes": [
+        "coordinator"
+      ]
+    },
+    {
+      "id": "S2",
+      "nodes": [
+        "surveyor"
+      ]
+    },
+    {
+      "id": "S3",
+      "nodes": [
+        "contract-writer"
+      ]
+    },
+    {
+      "id": "S4",
+      "nodes": [
+        "human"
+      ]
+    },
+    {
+      "id": "S5",
+      "nodes": [
+        "contract-writer"
+      ]
+    },
+    {
+      "id": "S6",
+      "nodes": [
+        "host"
+      ]
+    },
+    {
+      "id": "S7",
+      "nodes": [
+        "host"
+      ]
+    },
+    {
+      "id": "S8",
+      "nodes": [
+        "fixer",
+        "blackbox-tester"
+      ]
+    },
+    {
+      "id": "S9",
+      "nodes": [
+        "lens-reviewer",
+        "harness-builder"
+      ]
+    },
+    {
+      "id": "S10",
+      "nodes": [
+        "host"
+      ]
+    },
+    {
+      "id": "S11",
+      "nodes": [
+        "host"
+      ]
+    },
+    {
+      "id": "S12",
+      "nodes": [
+        "release-executor"
+      ]
+    }
+  ],
+  "optional": [
+    {
+      "when": "mechanical",
+      "at": "S8",
+      "role": "s0-splitter"
+    },
+    {
+      "when": "device",
+      "at": "S11",
+      "role": "device-diagnostician"
+    },
+    {
+      "when": "migration",
+      "at": "S11",
+      "role": "migration-verifier"
+    }
+  ]
+}

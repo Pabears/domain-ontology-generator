@@ -1,0 +1,47 @@
+{
+  "schema": "dog.ontology-quality/v1",
+  "id": "library-registration",
+  "cases": [
+    {
+      "id": "borrowContract",
+      "question": "借阅记录提供什么命令，接收哪些字段，允许写入哪个聚合？",
+      "sources": ["README.md R1"],
+      "checks": [
+        { "kind": "concept", "id": "loan-record", "conceptKind": "entity" },
+        { "kind": "relationship", "id": "offersBorrow", "from": "loan-record", "to": "borrow", "evidenceClass": "fixture" },
+        {
+          "kind": "command", "id": "borrow", "match": "exact",
+          "input": { "copyId": "string", "memberId": "string" },
+          "output": { "outcome": "string" },
+          "writes": ["loan"]
+        }
+      ]
+    },
+    {
+      "id": "borrowingEvent",
+      "question": "借阅已登记事件关联哪个实体，携带哪些字段？",
+      "sources": ["README.md R1"],
+      "checks": [
+        { "kind": "relationship", "id": "recordsBorrowing", "from": "loan-record", "to": "borrowed", "evidenceClass": "fixture" },
+        { "kind": "event", "id": "borrowed", "match": "exact", "payload": { "copyId": "string", "memberId": "string" } }
+      ]
+    },
+    {
+      "id": "repeatRegistration",
+      "question": "对同一条借阅记录首次登记和再次登记时，状态和结果各是什么？",
+      "sources": ["README.md R2"],
+      "checks": [
+        {
+          "kind": "transition", "machine": "registration", "id": "register",
+          "from": "pending", "command": "borrow", "guard": { "op": "always" },
+          "to": "registered", "outcome": "recorded"
+        },
+        {
+          "kind": "transition", "machine": "registration", "id": "repeat",
+          "from": "registered", "command": "borrow", "guard": { "op": "always" },
+          "to": "registered", "outcome": "alreadyRegistered"
+        }
+      ]
+    }
+  ]
+}

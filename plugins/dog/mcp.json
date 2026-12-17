@@ -1,0 +1,11 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "dog": {
+      "type": "stdio",
+      "command": "sh",
+      "args": ["${PLUGIN_ROOT}/start-mcp.sh", "${PLUGIN_ROOT}/dist/src/mcp.js"],
+      "cwd": "${PLUGIN_ROOT}"
+    }
+  }
+}

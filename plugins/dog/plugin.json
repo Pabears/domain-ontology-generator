@@ -1,0 +1,27 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "dog",
+  "license": "MIT",
+  "repository": "https://github.com/Pabears/domain-ontology-generator",
+  "version": "0.7.6",
+  "description": "本地领域本体生成器，按域分层评审，校验实体与上下文变更、质量套件和审查回执。",
+  "extensions": {
+    "com.openai": {
+      "requires_local_executor": true,
+      "interface": {
+        "displayName": "DOG",
+        "shortDescription": "生成和维护领域本体，回放质量检查",
+        "category": "Developer Tools",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "defaultPrompt": [
+          "围绕一个业务系统生成领域本体候选",
+          "按固定资料检查一个本体版本的关系和动作",
+          "回放本体质量检查并定位待证事实"
+        ]
+      }
+    }
+  }
+}

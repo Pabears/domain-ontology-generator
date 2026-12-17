@@ -1,0 +1,6 @@
+# DOG 的 DSH bundle 行。`./index.js` 从本安装包内解析；
+# 项目账本通过插件 config 或 DDD_ORDER_DB / DOG_MCP_DB / DOG_PROJECT_ROOT 环境变量选择。
+- insert:
+    - id: dog
+      name: './index.js'
+      config: {}

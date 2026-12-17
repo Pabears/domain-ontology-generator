@@ -1,0 +1,150 @@
+{
+  "version": "sop/1",
+  "reworkLimit": 2,
+  "investigateAt": "S2",
+  "stages": [
+    {
+      "id": "S0",
+      "name": "需求审核",
+      "requires": [
+        "triage"
+      ],
+      "returns": {}
+    },
+    {
+      "id": "S1",
+      "name": "目标与边界",
+      "requires": [
+        "scope"
+      ],
+      "returns": {
+        "scope": "S0"
+      }
+    },
+    {
+      "id": "S2",
+      "name": "调研",
+      "requires": [
+        "findings"
+      ],
+      "returns": {
+        "scope": "S1"
+      }
+    },
+    {
+      "id": "S3",
+      "name": "计划与验收",
+      "requires": [
+        "acceptancePlan"
+      ],
+      "returns": {
+        "assumption": "S2"
+      }
+    },
+    {
+      "id": "S4",
+      "name": "决策门",
+      "requires": [
+        "authorization"
+      ],
+      "returns": {
+        "scope": "S3"
+      }
+    },
+    {
+      "id": "S5",
+      "name": "冻结契约",
+      "requires": [
+        "contract"
+      ],
+      "returns": {
+        "contract": "S3",
+        "scope": "S4"
+      }
+    },
+    {
+      "id": "S6",
+      "name": "就绪",
+      "requires": [
+        "readiness"
+      ],
+      "returns": {
+        "contract": "S5"
+      }
+    },
+    {
+      "id": "S7",
+      "name": "派工",
+      "requires": [
+        "workOrder"
+      ],
+      "returns": {
+        "readiness": "S6"
+      }
+    },
+    {
+      "id": "S8",
+      "name": "实现与独立验收",
+      "requires": [
+        "candidateEvidence"
+      ],
+      "returns": {
+        "implementation": "S8",
+        "contract": "S5",
+        "scope": "S3"
+      }
+    },
+    {
+      "id": "S9",
+      "name": "评审与门禁",
+      "requires": [
+        "gateReport"
+      ],
+      "returns": {
+        "implementation": "S8",
+        "contract": "S5",
+        "scope": "S3"
+      }
+    },
+    {
+      "id": "S10",
+      "name": "集成",
+      "requires": [
+        "integration"
+      ],
+      "returns": {
+        "implementation": "S8",
+        "gate": "S9"
+      }
+    },
+    {
+      "id": "S11",
+      "name": "真实环境验收",
+      "requires": [
+        "environmentEvidence"
+      ],
+      "returns": {
+        "implementation": "S8",
+        "integration": "S10"
+      }
+    },
+    {
+      "id": "S12",
+      "name": "交付与恢复",
+      "requires": [
+        "deliveryReceipt"
+      ],
+      "returns": {
+        "verification": "S11"
+      }
+    }
+  ],
+  "roleEvidence": {
+    "blackbox-tester": "blackboxResult",
+    "lens-reviewer": "review",
+    "harness-builder": "buildReport",
+    "s0-splitter": "equivalenceCheck",
+    "device-diagnostician": "deviceResult",
+    "migration-verifier": "migrationResult"
+  }
+}

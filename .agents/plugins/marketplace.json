@@ -1,0 +1,12 @@
+{
+  "name": "dog-local",
+  "interface": { "displayName": "DOG 本地研发" },
+  "plugins": [
+    {
+      "name": "dog",
+      "source": { "source": "local", "path": "./plugins/dog" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Developer Tools"
+    }
+  ]
+}

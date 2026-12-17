@@ -1,0 +1,41 @@
+{
+  "sdk": "dog.tier0/v3",
+  "version": "library/1",
+  "concepts": [
+    { "id": "library", "kind": "context", "term": "借阅", "parent": null },
+    { "id": "loan-record", "kind": "entity", "term": "借阅记录", "context": "library" },
+    { "id": "loan", "kind": "aggregate", "term": "借阅聚合", "context": "library", "root": "loan-record" },
+    {
+      "id": "borrow", "kind": "command", "term": "登记借阅",
+      "context": "library", "aggregate": "loan",
+      "input": { "copyId": "string", "memberId": "string" },
+      "output": { "outcome": "string" },
+      "writes": ["loan"]
+    },
+    {
+      "id": "borrowed", "kind": "event", "term": "借阅已登记",
+      "context": "library", "aggregate": "loan",
+      "payload": { "copyId": "string", "memberId": "string" }
+    }
+  ],
+  "relationships": [
+    { "id": "offersBorrow", "from": "loan-record", "to": "borrow", "verb": "提供", "evidenceClass": "fixture" },
+    { "id": "recordsBorrowing", "from": "loan-record", "to": "borrowed", "verb": "记录", "evidenceClass": "fixture" }
+  ],
+  "machines": [
+    {
+      "id": "registration", "aggregate": "loan", "status": "proposed",
+      "states": ["pending", "registered"], "fields": {},
+      "rules": [
+        {
+          "id": "register", "from": "pending", "command": "borrow", "guard": { "op": "always" },
+          "to": "registered", "outcome": "recorded", "sourceRefs": ["R2"]
+        },
+        {
+          "id": "repeat", "from": "registered", "command": "borrow", "guard": { "op": "always" },
+          "to": "registered", "outcome": "alreadyRegistered", "sourceRefs": ["R2"]
+        }
+      ]
+    }
+  ]
+}

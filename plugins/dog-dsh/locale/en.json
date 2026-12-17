@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DOG ontology generator",
+    "description": "Run DOG's 26 dog_* tools directly in DSH to maintain a domain ontology, quality checks, independent reviews, and architecture snapshots, with the bundled dog skill. Configure projectRoot or DDD_ORDER_DB and DOG_MCP_DB for one project ledger per profile."
+  }
+}
