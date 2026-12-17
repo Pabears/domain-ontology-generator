@@ -1,9 +1,12 @@
 {
   "name": "dog-dsh",
   "license": "MIT",
-  "repository": "https://github.com/Pabears/domain-ontology-generator",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Pabears/domain-ontology-generator.git",
+    "directory": "plugins/dog-dsh"
+  },
   "version": "0.7.6",
-  "private": true,
   "type": "module",
   "description": "DOG 领域本体生成器的原生 DSH 插件：26 个 dog_* 工具和 dog Skill。",
   "exports": {
@@ -25,5 +28,16 @@
     "bundle": {
       "patch": "./cordis.patch.yml"
     }
+  },
+  "homepage": "https://www.innotechlab.org/dog/",
+  "author": "Pabears",
+  "keywords": [
+    "dsh-plugin",
+    "ontology",
+    "domain-modeling",
+    "model-context-protocol"
+  ],
+  "engines": {
+    "node": ">=24.9.0"
   }
 }

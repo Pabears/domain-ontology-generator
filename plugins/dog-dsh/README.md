@@ -10,6 +10,12 @@ DOG 是 Domain Ontology Generator：用固定资料、稳定实体 ID 和本体�
 
 ## 安装
 
+在 DSH 的插件页启用「自定义插件索引」，打开「发现」并添加 [Innotech Lab 插件索引](https://www.innotechlab.org/dog/dsh-index.json)。选择 DOG，核对来源和版本后安装。也可从 [GitHub Releases](https://github.com/Pabears/domain-ontology-generator/releases) 下载预构建的 `dog-dsh-0.7.6.tgz`，将它解压到固定目录，从 **Plugins → Add plugin** 选择包含 `package.json` 的 `package` 文件夹。使用预构建包无需安装 Bun。
+
+打开新会话运行 `dog_health`，核对插件版本。首次使用本体功能前，请按下文设置独立的项目账本。
+
+## 从源码构建
+
 在 DOG 仓库构建 DSH 插件：
 
 ```sh
@@ -43,7 +49,7 @@ DOG 的提案、候选、审查和应用回执都绑定项目内账本。每个 
 
 - DSH 的 MCP 资源订阅不可用；工单通知使用 `dog_status`、`dog_review` 和 `dog_query` 轮询，`notificationUri` 仅作回执记录。
 - 工具参数中的 `pattern`、长度和数值边界不会出现在 DSH 模型 schema 中；首次构建仍在进程内按原始 Zod schema 校验，因此非法参数仍会失败。
-- 这是本地链接安装：移动 DOG checkout 后需要重新运行 `bun run build:dsh` 并重新安装。
+- 若从本地源码链接安装，移动 DOG checkout 后需要重新运行 `bun run build:dsh` 并重新安装。
 
 ## 验证
 

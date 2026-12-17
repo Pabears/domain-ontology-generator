@@ -4,6 +4,8 @@ DOG turns domain models into versioned snapshots, validates changes against evid
 
 DOG 帮团队维护同一份领域模型。以图书借阅为例，模型可以记录谁能发起借阅、命令写入哪个聚合、重复登记时状态如何变化。改动提交后，DOG 复验这些约束，保留独立审查和批准记录，并发布带差异的快照。模型通过 JSON 文件交接，工单和回执写入本地 SQLite。DOG 本身无需模型 API Key。
 
+[Project page / 项目主页](https://www.innotechlab.org/dog/) · [DSH 插件安装](plugins/dog-dsh/README.md) · [预构建插件](https://github.com/Pabears/domain-ontology-generator/releases)
+
 ## 快速开始
 
 准备 [Bun 1.3.14](https://bun.com/docs/installation) 和 Node.js 24.9 或更高版本，在仓库根目录运行以下命令。仅构建 Codex 插件时只需 Bun。
