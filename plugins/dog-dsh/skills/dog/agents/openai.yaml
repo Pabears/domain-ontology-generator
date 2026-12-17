@@ -1,0 +1,4 @@
+interface:
+  display_name: "DOG · Domain Ontology Generator"
+  short_description: "生成和维护领域本体，验证关系、动作和待证项"
+  default_prompt: "用 $dog 为一个系统构建领域本体候选，并按固定来源回放质量检查。"
