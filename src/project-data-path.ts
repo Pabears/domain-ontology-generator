@@ -4,7 +4,8 @@ import { basename, dirname, join, relative, resolve } from "node:path";
 function isToolPackage(directory: string) {
   if (!existsSync(join(directory, "plugins", "dog", "plugin.json"))) return false;
   try {
-    return JSON.parse(readFileSync(join(directory, "package.json"), "utf8")).name === "domain-ontology-generator";
+    const { name } = JSON.parse(readFileSync(join(directory, "package.json"), "utf8"));
+    return name === "domain-ontology-generator" || name === "dog-dsh";
   } catch {
     return false;
   }

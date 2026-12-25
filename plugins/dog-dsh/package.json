@@ -6,9 +6,9 @@
     "url": "git+https://github.com/Pabears/domain-ontology-generator.git",
     "directory": "plugins/dog-dsh"
   },
-  "version": "0.7.6",
+  "version": "0.7.7",
   "type": "module",
-  "description": "DOG 领域本体生成器的原生 DSH 插件：26 个 dog_* 工具和 dog Skill。",
+  "description": "Maintain versioned domain models, check changes and record reviews with 26 local tools for DeepSeek Harness.",
   "exports": {
     ".": "./index.js",
     "./locale/*.json": "./locale/*.json",
@@ -22,7 +22,8 @@
     "icon.svg",
     "README.md",
     "LICENSE",
-    "THIRD_PARTY_NOTICES.txt"
+    "THIRD_PARTY_NOTICES.txt",
+    "README.zh-CN.md"
   ],
   "dsh": {
     "bundle": {
@@ -39,5 +40,8 @@
   ],
   "engines": {
     "node": ">=24.9.0"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

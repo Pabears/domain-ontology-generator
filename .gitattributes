@@ -1,0 +1,3 @@
+plugins/dog-dsh/index.js linguist-generated=true -diff
+plugins/dog-dsh/THIRD_PARTY_NOTICES.txt linguist-generated=true -diff
+plugins/dog-dsh/skills/** linguist-generated=true

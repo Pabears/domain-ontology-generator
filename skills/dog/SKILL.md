@@ -69,7 +69,7 @@ DOG 的产物是领域本体、由本体派生的声明式契约和回执。Code
 
 ## 宿主安装
 
-Codex 使用 `codex plugin add dog@dog-local`；DSH 先运行 `bun run build:dsh`，再从 **Plugins** 页安装 `plugins/dog-dsh`。两者暴露同一组 `dog_*` 工具和本 Skill。DSH 按 profile 选择项目账本（插件 config 的 `projectRoot`、`orderDb`、`mcpDb`，或 `DOG_PROJECT_ROOT`、`DDD_ORDER_DB`、`DOG_MCP_DB`），每个 profile 只使用一个 DOG 实例。
+Codex 使用 `codex plugin add dog@dog-local`；DSH 在 web 配置中可运行 `dsh plugin --profile web add dog-dsh` 安装预构建包，或从 **Plugins** 页选择已构建的 `plugins/dog-dsh`。两者暴露同一组 `dog_*` 工具和本 Skill。DSH 按 profile 选择项目账本（插件 config 的 `projectRoot`、`orderDb`、`mcpDb`，或 `DOG_PROJECT_ROOT`、`DDD_ORDER_DB`、`DOG_MCP_DB`），每个 profile 只使用一个 DOG 实例。
 
 ## 回执与历史
 

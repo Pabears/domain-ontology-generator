@@ -3,7 +3,7 @@
   "name": "dog",
   "license": "MIT",
   "repository": "https://github.com/Pabears/domain-ontology-generator",
-  "version": "0.7.6",
+  "version": "0.7.7",
   "description": "本地领域本体生成器，按域分层评审，校验实体与上下文变更、质量套件和审查回执。",
   "extensions": {
     "com.openai": {

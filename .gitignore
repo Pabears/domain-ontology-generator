@@ -8,8 +8,6 @@ build/
 .DS_Store
 plugins/dog/dist/
 plugins/dog/skills/
-plugins/dog-dsh/index.js
-plugins/dog-dsh/skills/
 
 # Local experiments, configuration and extracted project data
 /experiments/
@@ -21,13 +19,11 @@ plugins/dog-dsh/skills/
 *.p12
 *.pfx
 *.bundle
-*.sqlite3*
 *.db
 *.db-wal
 *.db-shm
 
-# Generated license copies for each plugin bundle
+# Generated license copies for the Codex bundle
 /plugins/dog/LICENSE
 /plugins/dog/THIRD_PARTY_NOTICES.txt
-/plugins/dog-dsh/LICENSE
-/plugins/dog-dsh/THIRD_PARTY_NOTICES.txt
+*.tgz

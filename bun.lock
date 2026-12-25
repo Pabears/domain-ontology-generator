@@ -3,12 +3,10 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "domain-ontology-generator",
-      "dependencies": {
+      "name": "dog-dsh",
+      "devDependencies": {
         "@modelcontextprotocol/sdk": "1.32.2",
         "zod": "3.25.76",
-      },
-      "devDependencies": {
         "@types/bun": "1.3.14",
         "typescript": "5.9.3",
       },

@@ -1,0 +1,5 @@
+# The Git install and npm package load the same prebuilt module.
+- insert:
+    - id: dog
+      name: './plugins/dog-dsh/index.js'
+      config: {}

@@ -52,7 +52,7 @@ async function buildTarget(target: 'bun' | 'node'): Promise<void> {
   const staging = await mkdtemp(join(tmpdir(), 'dog-package-'));
   try {
     const server = await Bun.build({
-      entrypoints: [join(root, entry)], target, format: 'esm', metafile: true,
+      entrypoints: [join(root, entry)], target, format: 'esm', metafile: true, minify: isDsh,
       plugins: isDsh ? [portableTypeScript, nodeSqlite] : [portableTypeScript],
     });
     if (!server.success) throw new AggregateError(server.logs, `${entry} 构建失败`);
@@ -84,6 +84,8 @@ if (buildCodex) await buildTarget('bun');
 if (buildDsh) {
   const codexVersion = JSON.parse(await readFile(join(codexPlugin, 'plugin.json'), 'utf8')).version as string;
   const manifest = JSON.parse(await readFile(join(dshPlugin, 'package.json'), 'utf8')) as { version?: string };
+  const rootManifest = JSON.parse(await readFile(join(root, 'package.json'), 'utf8'));
+  if (rootManifest.version !== codexVersion) throw new Error('Root plugin version differs from Codex');
   if (manifest.version !== codexVersion) {
     throw new Error(`DSH bundle version ${manifest.version} does not match Codex plugin version ${codexVersion}`);
   }

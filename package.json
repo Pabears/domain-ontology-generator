@@ -1,11 +1,43 @@
 {
-  "name": "domain-ontology-generator",
+  "name": "dog-dsh",
+  "version": "0.7.7",
+  "description": "Maintain versioned domain models, check changes and record reviews with 26 local tools for DeepSeek Harness.",
   "license": "MIT",
-  "repository": "https://github.com/Pabears/domain-ontology-generator",
-  "private": true,
   "type": "module",
-  "packageManager": "bun@1.3.14",
+  "author": "Pabears",
+  "homepage": "https://www.innotechlab.org/dog/",
+  "keywords": [
+    "dsh-plugin",
+    "ontology",
+    "domain-modeling",
+    "model-context-protocol"
+  ],
+  "engines": {
+    "node": ">=24.9.0"
+  },
+  "repository": "https://github.com/Pabears/domain-ontology-generator",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "exports": {
+    ".": "./plugins/dog-dsh/index.js",
+    "./locale/*.json": "./plugins/dog-dsh/locale/*.json",
+    "./icon": "./plugins/dog-dsh/icon.svg"
+  },
+  "files": [
+    "cordis.patch.yml",
+    "README.zh-CN.md",
+    "plugins/dog-dsh/index.js",
+    "plugins/dog-dsh/skills",
+    "plugins/dog-dsh/locale/*.json",
+    "plugins/dog-dsh/icon.svg",
+    "plugins/dog-dsh/THIRD_PARTY_NOTICES.txt"
+  ],
+  "packageManager": "bun@1.4.5",
   "scripts": {
+    "demo": "bun scripts/demo.ts",
     "build": "bun scripts/build-plugin.ts all",
     "build:codex": "bun scripts/build-plugin.ts codex",
     "build:dsh": "bun scripts/build-plugin.ts dsh",
@@ -15,11 +47,9 @@
     "test": "bun test",
     "verify:dsh:chain": "node scripts/verify-dsh-chain.mjs"
   },
-  "dependencies": {
-    "@modelcontextprotocol/sdk": "1.32.2",
-    "zod": "3.25.76"
-  },
   "devDependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "3.25.76",
     "@types/bun": "1.3.14",
     "typescript": "5.9.3"
   }
